@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nifty 500 | Membership over time</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#163c3b;font:16px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:clamp(20px,5vw,56px) 20px}header,footer,.dates,.legend{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{font:12px/1.5 ui-monospace,monospace}header{padding-bottom:16px;border-bottom:1px solid #c9d5ce;text-transform:uppercase;letter-spacing:.08em}
+h1{font:normal clamp(36px,6vw,62px)/1.06 Georgia,serif;letter-spacing:-.04em;max-width:660px;margin:38px 0 16px}p{max-width:70ch;margin:0 0 24px}
+section{background:#fff;border:1px solid #cedad3;border-radius:15px;padding:clamp(14px,4vw,32px);margin:26px 0}label{font-weight:550;flex:1;min-width:135px}select{display:block;width:100%;border-radius:7px;padding:12px 8px;border:1px solid #9db5ac;font:inherit;color:inherit;background:white;margin-top:6px}
+#stat{font:normal clamp(24px,4vw,36px)/1.25 Georgia,serif;margin:32px 0 20px}#bar{height:35px;background:#087962;display:flex;border-radius:5px;overflow:hidden}
+#old{background:repeating-linear-gradient(-45deg,#e6ad65 0 5px,#f5ca91 5px 8px);transition:width .25s}#shared{background:#087962;transition:width .25s}
+.legend{justify-content:flex-start;gap:8px 20px;margin:12px 0 30px;font-size:14px}.legend span:before{content:'';display:inline-block;width:11px;height:11px;margin-right:7px;background:#087962}.legend span+span:before{background:#e6ad65}
+.chart{display:flex;align-items:end;height:100px;gap:1px;border-bottom:1px solid #b8ccc6;margin-top:12px}.chart i{flex:1;background:#b7dcd0}.chart i.selected{background:#006253}.axis{display:flex;justify-content:space-between;font-size:12px;margin-top:5px;color:#47645b}
+small{display:block;color:#4d675e;font-size:14px}footer{border-top:1px solid #c9d5ce;margin-top:26px;padding:16px 0}a{color:#056454;text-underline-offset:3px}#counts{margin-bottom:24px}
+</style></head><body>
+<main><header><span>Nifty 500 / Historical constituents</span><span>Apr 2013 – Aug 2026</span></header>
+<h1>How much of the index stayed the same?</h1>
+<p>Pick two dates. A backtest that uses the later list for both dates misses the stocks that dropped out along the way.</p>
+<section><div class="dates"><label>Earlier snapshot<select id="from"></select></label><label>Later snapshot<select id="to"></select></label></div>
+<div aria-live="polite"><div id="stat"></div><div id="bar" aria-hidden="true"><span id="shared"></span><span id="old"></span></div><div class="legend"><span id="both"></span><span id="gone"></span></div><p id="counts"></p></div>
+<strong>Overlap with the later snapshot</strong><small>Each bar shows the share of that month’s symbols still present on the later date.</small>
+<div class="chart" id="chart" aria-hidden="true"></div><div class="axis"><span>Apr 2013</span><span id="last"></span></div>
+</section>
+<small>The comparison uses ticker symbols at month-end, plus the final snapshot on 7 August 2026. A rename can count as a change. Some dates have a different number of symbols than the index name suggests. The figures describe this frozen research dataset. They do not measure investment returns.</small>
+<footer><a href="https://github.com/manan0308/india-nifty-momentum-backtest#look-up-historical-nifty-500-constituents">Query individual dates on GitHub ↗</a><a href="https://github.com/manan0308/india-nifty-momentum-backtest/blob/main/KNOWN_LIMITATIONS.md">Data notes ↗</a></footer>
+</main><script>
+const {dates,sizes,common}=__COUNTS__, el=id=>document.getElementById(id), from=el("from"),to=el("to")
+const label=i=>new Date(dates[i]+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
+dates.forEach((d,i)=>{if(i+1<dates.length)from.add(new Option(label(i),i));if(i)to.add(new Option(label(i),i))})
+from.value=dates.indexOf('2016-12-31');to.value=dates.length-1
+function update(){
+ const a=+from.value,b=+to.value,n=common[b][a],p=n/sizes[a]*100
+ for(const o of from.options)o.disabled=+o.value>=b
+ for(const o of to.options)o.disabled=+o.value<=a
+ el('stat').textContent=p.toFixed(1)+'% of the earlier symbols appear in both lists.'
+ el('shared').style.width=p+'%';el('old').style.width=(100-p)+'%'
+ el('both').textContent=n+' shared';el('gone').textContent=(sizes[a]-n)+' only in the earlier list'
+ el('counts').textContent='The earlier list has '+sizes[a]+' symbols. The later list has '+sizes[b]+', including '+(sizes[b]-n)+' that were absent on the earlier date.'
+ el('last').textContent=label(b);el('chart').replaceChildren()
+ common[b].forEach((v,i)=>{const bar=document.createElement('i');bar.style.height=(100*v/sizes[i])+'%';bar.title=label(i)+' · '+v+' of '+sizes[i];if(i===a)bar.className='selected';el('chart').append(bar)})
+}
+from.onchange=to.onchange=update;update()
+</script></body></html>

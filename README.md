@@ -58,6 +58,27 @@ documentation and manifests can be published independently; do not publish the
 release asset unless you have confirmed the applicable data rights. See
 [`KNOWN_LIMITATIONS.md`](KNOWN_LIMITATIONS.md).
 
+## Look up historical Nifty 500 constituents
+
+With Python 3.12 and the verified dataset installed as above, you only need
+PyArrow for the membership query. The installer needs a version of tar with
+Zstandard support.
+
+```bash
+python3 -m pip install pyarrow==22.0.0
+python3 scripts/constituents.py --on 2018-12-31 > members.csv
+python3 scripts/constituents.py --html work/overlap.html
+python3 -m unittest discover -s scripts -p test_constituents.py
+```
+
+Open `work/overlap.html` to compare the overlap between any two month-end
+lists. The offline explorer includes aggregate counts only. The CSV query reads
+the 1,837 membership intervals in the pinned release. It includes entry dates,
+excludes exit dates and rejects dates outside 30 April 2013 to 7 August 2026.
+These are calendar-date lookups. Counts can differ from 500. The chart matches
+symbols, so ticker changes can appear as departures or additions even if the
+underlying company stayed in the index.
+
 ## Repository map
 
 ```text
