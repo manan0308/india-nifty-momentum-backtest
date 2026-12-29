@@ -13,3 +13,6 @@ data/db/generations/*/*.parquet
 data/db/generations/*/*.csv
 !data/db/generations/*/manifest.json
 !data/db/generations/*/sector_classification_manifest.json
+
+explorer/node_modules/
+explorer/dist/

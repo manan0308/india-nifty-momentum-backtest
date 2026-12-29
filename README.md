@@ -79,6 +79,51 @@ These are calendar-date lookups. Counts can differ from 500. The chart matches
 symbols, so ticker changes can appear as departures or additions even if the
 underlying company stayed in the index.
 
+## Build the Nifty 500 web explorer
+
+The [browser app](explorer/) supports calendar-date lookups, a searchable
+constituent table, two-date comparisons and CSV downloads. It covers
+30 April 2013 through 7 August 2026. The public build contains only counts
+at interval boundaries and overlaps between those states.
+
+Use Node.js 20 or newer and the verified dataset described above.
+
+```sh
+cd explorer
+npm ci
+npm test
+npm run build
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [localhost](http://127.0.0.1:8080/) or copy the contents of
+`explorer/dist/` to an HTTPS directory with a trailing slash. Allow the
+same-origin worker `reader.js`. To use an existing membership file and
+choose the output directory, run the following command from `explorer/`.
+
+```sh
+npm run build -- --input /path/to/nifty500_membership.parquet --output dist
+```
+
+Counts and change history work immediately. To see symbols, choose a local
+copy of `nifty500_membership.parquet` (30 KB) or the
+[August release archive](https://github.com/manan0308/india-nifty-momentum-backtest/releases/tag/data-20260812)
+(642 MB). The browser reads that file locally. For an archive it scans until
+it reaches the membership file. The worker checks the **membership file**
+against the published SHA-256 hash. Use the Python installer for full archive
+verification. If streaming fails, extract the archive using tar with Zstandard
+support and select the Parquet file from the generation directory.
+
+A date-specific export contains the membership start date and excludes
+future departures. A comparison export shows both endpoint dates and the
+status of each symbol. Downloads include all filtered matches across pages.
+Compare the list available on a historical decision date against a later
+one to measure which symbols a present-day screen would have omitted or
+included prematurely. A shared symbol can have left and rejoined between
+those dates. A changed ticker can appear on both sides of a replacement.
+Use only data you are authorised to access and keep source data outside
+the public web directory.
+
 ## Repository map
 
 ```text
