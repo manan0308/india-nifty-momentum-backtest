@@ -1,18 +1,7 @@
-"""Locate the repository root by searching upward for its marker file.
+"""Find the data repository by its checked-in release metadata.
 
-WHY THIS EXISTS
----------------
-Repo roots used to be reached by counting directory levels
-(``Path(__file__).resolve().parents[3]``, ``.parent.parent.parent``). That
-constant is a silent bomb: move the package one level and it does not raise, it
-just resolves to a *different existing* directory, and the damage surfaces far
-from the cause - an empty strategy dropdown, a file written into the wrong tree.
-This family has broken on a restructure twice.
-
-``run_tests.py`` sits at the repository root and nothing else in the tree is
-named that, so it is the marker. Walking up until it is found survives any move,
-and hitting the filesystem root raises at import time instead of handing back a
-plausible-looking wrong path.
+The standalone data repository has no strategy-specific run_tests.py.
+The release record exists on a clean checkout, before any data installation.
 """
 
 from __future__ import annotations
@@ -21,7 +10,7 @@ from pathlib import Path
 from typing import Final
 
 #: The one file that exists at the repository root and nowhere else.
-REPO_MARKER: Final[str] = "run_tests.py"
+REPO_MARKER: Final[str] = "dataset/RELEASE.json"
 
 
 def find_repo_root(start: Path | str | None = None) -> Path:

@@ -8,11 +8,11 @@
 </head>
 <body>
 <main>
-<header><a href="/ai-tinkering/">← AI Tinkering</a><span>30 Apr 2013 – 7 Aug 2026</span></header>
+<p class="coverage">30 Apr 2013 – 7 Aug 2026</p>
 <h1>Nifty 500 membership history</h1>
 <p class="intro">Look up the index on any calendar date and see which symbols changed between two dates.</p>
 <noscript>Enable JavaScript to calculate membership changes.</noscript>
-<section class="picker">
+<section class="picker" tabindex="-1" aria-label="Date comparison">
 <div class="controls">
 <label>Earlier date<input type="date" id="from" value="2016-12-31" required></label>
 <label>As of<input type="date" id="to" value="2026-08-07" required></label>
@@ -39,19 +39,23 @@
 </details></div>
 <div id="list" hidden>
 <p class="status">✓ Verified membership file · Read locally</p>
-<div id="filters" class="actions"></div>
-<div class="actions"><label class="search">Find a symbol or ISIN<input id="query" type="search" placeholder="Search the selected list" autocomplete="off"></label><button id="export" class="primary">Download CSV</button></div>
+<div id="filters" class="actions" role="group" aria-label="Filter by membership"></div>
+<div class="actions"><label class="search">Find a symbol or ISIN<input id="query" type="search" placeholder="Search the selected list" enterkeyhint="search" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><button id="export" class="primary">Download CSV</button></div>
 <p id="showing" role="status"></p>
-<div class="table"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<div class="table member-table" role="region" tabindex="0" aria-label="Matching symbols"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
 <div class="pager"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
 </div>
 </section>
 <section>
 <div class="heading"><h2>Membership over time</h2><button id="history">History CSV</button></div>
-<p>Each bar shows the share of that month’s symbols also present on the selected end date. Select a bar to change the earlier date.</p>
-<div id="chart"></div><div class="axis"><span>Apr 2013</span><span id="last"></span></div>
-<p id="readout"></p>
-<details><summary>Browse all recorded change dates</summary><p>Counts compare each recorded state with the preceding state. Select a date to compare that change.</p><div class="table"><table><thead><tr><th>Effective</th><th>Total</th><th>Added</th><th>Dropped</th></tr></thead><tbody id="events"></tbody></table></div></details>
+<p>Each bar shows the share of the month-end list still present on the selected end date. Move the slider or use the arrows to change the earlier date.</p>
+<div class="timeline">
+<div id="chart" aria-hidden="true"></div>
+<input id="month" type="range" min="0" step="1" aria-label="Earlier month" />
+</div>
+<div class="axis"><span>Apr 2013</span><span id="last"></span></div>
+<div class="steps"><button aria-label="Previous month" id="back">←</button><output id="readout" for="month"></output><button aria-label="Next month" id="forward">→</button></div>
+<details><summary>Browse all recorded change dates</summary><p>Counts compare each recorded state with the preceding state. Select a date to compare that change.</p><div class="table events-table" role="region" tabindex="0" aria-label="Membership change dates"><table><thead><tr><th>Effective</th><th>Total</th><th>Added</th><th>Dropped</th></tr></thead><tbody id="events"></tbody></table></div></details>
 </section>
 </div>
 <aside>

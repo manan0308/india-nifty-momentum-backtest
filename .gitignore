@@ -16,3 +16,7 @@ data/db/generations/*/*.csv
 
 explorer/node_modules/
 explorer/dist/
+
+# Generated local views and refresh locks
+data/overlays/
+data/indices/.refresh.lock

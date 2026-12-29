@@ -30,7 +30,7 @@ for (const input of [from,to]) {
   }
   input.oninput = refresh
 }
-let rows = null, records = [], mode='later', page=0, worker
+let rows = null, records = [], mode='later', page=0, worker, bars=[]
 const chunk = 50
 const modes = {later:'As of', earlier:'Earlier', added:'Added', dropped:'Dropped', both:'In both', union:'All symbols'}
 
@@ -54,7 +54,7 @@ function refresh() {
   $('bias').textContent = c.added || c.dropped ?
     'Using the later list for a screen on '+label(a)+' would omit '+c.dropped+(c.dropped===1?' symbol':' symbols')+' and incorrectly include '+c.added+'.' :
     'These two dates have the same symbols. Changes between the dates may still have occurred.'
-  const bars = []
+  bars = []
   for (let year=2013; year<=Number(b.slice(0,4)); year++) {
     for (let month=1; month<=12; month++) {
       const day = iso(new Date(Date.UTC(year,month,0)))
@@ -66,20 +66,21 @@ function refresh() {
     const m = compare(stats,d,b)
     return label(d)+' · '+m.both+' of '+m.earlier+' symbols in common ('+percent(m)+')'
   }
-  const readout = d => $('readout').textContent = describe(d)
-  $('chart').replaceChildren(...bars.map(d => {
-    const bar = node('button')
-    bar.title = describe(d)
-    bar.setAttribute('aria-label',bar.title)
+  const index = bars.findLastIndex(day => day<=a)
+  const range = $('month')
+  range.max = String(bars.length-1)
+  range.value = index
+  range.disabled = bars.length===1
+  range.setAttribute('aria-valuetext', describe(a))
+  $('chart').replaceChildren(...bars.map((d,i) => {
+    const bar = node('i')
     bar.style.height = percent(compare(stats,d,b))
-    if (d===a) bar.className = 'active'
-    bar.onmouseenter = bar.onfocus = () => readout(d)
-    bar.onblur = () => readout(a)
-    bar.onclick = () => {from.value=d;refresh()}
+    if (index===i) bar.className = 'active'
     return bar
   }))
-  $('chart').onmouseleave = () => readout(a)
-  readout(a)
+  $('readout').textContent = describe(a)
+  $('back').disabled = a===stats.start
+  $('forward').disabled = a===b
   $('last').textContent = label(b)
   if (!rows) return
   records = changes(rows,a,b)
@@ -87,7 +88,12 @@ function refresh() {
   $('filters').replaceChildren(...Object.entries(modes).map(([key,text]) => {
     const btn = node('button',text+' '+c[key])
     btn.setAttribute('aria-pressed',String(key===mode))
-    btn.onclick = () => {mode=key;refresh()}
+    btn.onclick = () => {
+      mode=key
+      page=0
+      for (const option of $('filters').children) option.setAttribute('aria-pressed',String(option===btn))
+      show()
+    }
     return btn
   }))
   page=0
@@ -123,9 +129,13 @@ function tableData(filtered, csv) {
 function show() {
   const filtered = selected(), count=filtered.length, pages=Math.ceil(count/chunk)
   const [fields,...items] = tableData(filtered.slice(page*chunk,(page+1)*chunk),false)
-  $('showing').textContent = count ? count+' matching symbols · '+(mode==='earlier'?label(from.value):mode==='later'?label(to.value):label(from.value)+' → '+label(to.value)) : 'No matches. Try another filter or search.'
+  $('showing').textContent = count ? count+(count===1?' matching symbol · ':' matching symbols · ')+(mode==='earlier'?label(from.value):mode==='later'?label(to.value):label(from.value)+' → '+label(to.value)) : 'No matches. Try another filter or search.'
   $('head').replaceChildren(tr(fields,'th'))
-  $('body').replaceChildren(...items.map(r=>tr(r.map(x=>x || '—'))))
+  $('body').replaceChildren(...items.map(r=>{
+    const row=tr(r.map(x=>x || '—'))
+    Array.from(row.cells).forEach((cell,i)=>{cell.dataset.label=fields[i]})
+    return row
+  }))
   $('body').closest('.table').scrollTop=0
   $('page').textContent = count ? 'Page '+(page+1)+' of '+pages : 'No rows'
   $('prev').disabled = !page
@@ -152,13 +162,25 @@ $('events').replaceChildren(...[...stateHistory].reverse().map(([d,n,add,drop])=
     to.value = d
     from.value = d===stats.start ? d : iso(new Date(Date.parse(d)-86400000))
     refresh()
-    from.focus()
-    document.querySelector('.picker').scrollIntoView()
+    const picker = document.querySelector('.picker')
+    picker.focus({preventScroll:true})
+    picker.scrollIntoView({block:'start'})
   }
   row.firstChild.append(btn)
   return row
 }))
+function setEarlier(day) {
+  if (!day) return
+  from.value=day
+  refresh()
+}
+$('month').oninput = () => setEarlier(bars[Number($('month').value)])
+$('back').onclick = () => setEarlier(bars.findLast(day => day<from.value))
+$('forward').onclick = () => setEarlier(bars.find(day => day>from.value))
 $('query').oninput = () => {page=0;show()}
+$('query').onkeydown = e => {
+  if (e.key==='Enter') e.currentTarget.blur()
+}
 $('prev').onclick = () => {page--;show()}
 $('next').onclick = () => {page++;show()}
 $('all').onclick = () => {from.value=stats.start;to.value=stats.end;refresh()}
@@ -189,7 +211,8 @@ $('file').onchange=()=>{
   $('cancel').hidden=false
   $('message').className=''
   $('message').textContent='Checking the local file…'
-  worker = new Worker('./reader.js')
+  try { worker = new Worker('./reader.js') }
+  catch { return stop('Could not start the local file reader. Use HTTPS or localhost.',true) }
   worker.onerror=()=>stop('Could not start the local file reader. Use HTTPS or localhost.',true)
   worker.onmessage=({data})=>{
     if (data.error) return stop(data.error,true)
@@ -213,5 +236,6 @@ $('clear').onclick=()=>{
   $('body').replaceChildren()
   $('list').hidden=$('clear').hidden=true
   $('import').hidden=false
+  $('choose').focus({preventScroll:true})
 }
 refresh()

@@ -92,11 +92,12 @@ def test_atomic_parquet_reopens_stage_and_rejects_epoch_date_corruption(tmp_path
 def test_secret_scan_catches_dhan_env_assignment(tmp_path) -> None:
     module = _load(
         "secret_scan_test",
-        REPO / "backtest/scanner_tools/screener/scripts/secret_scan.py",
+        REPO / "scripts/secret_scan.py",
     )
     source = tmp_path / "leak.py"
     variable = "DHAN_" + "ACCESS_TOKEN"
     source.write_text(f"{variable}='this-is-a-fake-but-long-token-value'\n")
+    (tmp_path / "safe.py").write_text(f"{variable} = os.environ[{variable!r}]\n")
     findings = module.scan(tmp_path)
     assert [(label, path.name, line) for label, path, line in findings] == [
         ("secret_env_assignment", "leak.py", 1)
