@@ -1,61 +1,52 @@
 # Nifty 500 membership history
 
-**[Open Nifty 500 history](https://www.mananagarwal.in/ai-tinkering/nifty-history/)** · [All apps](https://www.mananagarwal.in/apps/)
+I wanted to know which stocks I could actually have picked on each backtest date. This project reconstructs Nifty 500 membership from **30 April 2013 through 31 December 2026**. You can export a single day as CSV or use all 1,879 dated intervals in your own backtest.
 
-Find out which symbols belonged to the Nifty 500 on a past date and compare the list with another date. The explorer covers **30 April 2013 through 7 August 2026**. Counts and comparisons work immediately. Individual symbols require a local copy of the membership file.
+## Why point-in-time membership matters
 
-## Try a comparison
+On 30 December 2026, HEGAM belonged to the index. [DHOOTTRANS replaced it on 31 December](https://www.niftyindices.com/Press_Release/ind_prs11122026.pdf). Running a screen just one day earlier using the year-end list would include the wrong stock and miss a valid candidate. Over years, using today's list can quietly exclude companies that disappeared and include later winners long before they qualified. That introduces survivorship bias and look-ahead bias.
 
-1. Set **Earlier date** to **30 July 2020** and **As of** to **31 July 2020**. Both dates have 501 symbols. The lists share 500, with one addition and one departure. Choose **History CSV** for the full history of recorded counts and changes.
-2. To see symbols, press **Choose file** and open `nifty500_membership.parquet` (30 KB) or the `.tar.zst` asset from the [August 2026 release](https://github.com/manan0308/india-nifty-momentum-backtest/releases/tag/data-20260812) (642 MB). On a phone, use the smaller file if available.
-3. Select **Added** and search for `SBICARD`. Clear the search, select **Dropped**, and look for `VEDL`. Choose **As of** for the full later list. **Download CSV** includes every matching row across all pages.
+Rebuild the list for **each decision date**. An interval includes its entry date and excludes its exit date. Keep future exits and reasons out of your signals. Check the prices and disclosures you could have seen when you made the decision. Temporary demerger placeholders can lift the count above 500 and cannot be traded.
 
-The browser reads the selected file locally and checks the membership file against its published SHA-256 hash. No account or upload is required. **Clear file** or reload the page to remove loaded symbols from the app. Downloaded CSVs remain on your device.
+## Export the data
 
-If a large archive fails to open, extract it using tar with Zstandard support. In the extracted folder, find the Parquet file under `data/db/generations/` in the directory named for the release. The Python installer below can also verify and extract the entire archive.
-
-## Read the results
-
-- **Point-in-time membership** includes each entry date and excludes its exit date. Calendar days can fall on non-trading days. Corporate actions and temporary securities can lift the count above 500.
-- **Overlap** divides the number of shared symbols by the size of the earlier list. A rename can look like a replacement. A stock may have left and rejoined between the two dates.
-- **Look-ahead and survivorship bias** arise when a historical screen uses later information and leaves out companies that disappeared. For a historical decision, start with the members on that date, then check what financial information and prices were available at the time.
-- **Scope** is a frozen research reconstruction. It cannot establish every announcement time or tradable price. The counts measure membership changes. This is an independent research tool and does not provide investment advice.
-
-Use data you are authorised to access. Exchange and vendor rights may restrict redistribution. Keep raw data outside any public web directory. See [known limitations](KNOWN_LIMITATIONS.md).
-
-## Run the web app locally
-
-Clone the repository and use Node.js 20 or newer. For a local build, provide the verified membership Parquet file from the release.
-
-```sh
-git clone https://github.com/manan0308/india-nifty-momentum-backtest.git
-cd india-nifty-momentum-backtest/explorer
-npm ci
-npm test
-npm run build -- --input /path/to/nifty500_membership.parquet
-python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
-```
-
-Replace `/path/to/nifty500_membership.parquet` with the actual file path. After the full dataset installation below, plain `npm run build` uses `../data/db/nifty500_membership.parquet` automatically. The last command uses Python 3 to serve [the local app](http://127.0.0.1:8080/). Rebuild after editing [the web source](explorer/).
-
-Copy the contents of `explorer/dist/` to an HTTPS directory with a trailing slash. Allow the same-origin worker `reader.js`. The public build includes aggregate counts and pairwise overlaps for 165 recorded membership states. It excludes the underlying symbol lists.
-
-## Install and query the full dataset
-
-Run these commands from the repository root. The installer needs Python 3.12 and tar with Zstandard support. It downloads the pinned release, checks the archive and generation manifests, validates every listed file, and creates links under `data/db/`. To use an existing archive, pass `--archive /path/to/file.tar.zst` to the installer.
+Run from the repository root with Python 3.12 and tar with Zstandard support. The installer verifies the [642 MB August release](https://github.com/manan0308/india-nifty-momentum-backtest/releases/tag/data-20260812) and its manifests. The query applies the [2026 NSE changes](dataset/NIFTY500_2026.md) in memory. It leaves the installed files unchanged.
 
 ```sh
 python3.12 -m venv .venv
 . .venv/bin/activate
-python scripts/install_dataset.py
 python -m pip install pyarrow==27.0.0
+python scripts/install_dataset.py
 mkdir -p work
-python scripts/constituents.py --on 2018-12-31 > work/members.csv
+python scripts/constituents.py --on 2026-12-31 > work/nifty500_20261231.csv
+python scripts/constituents.py --parquet work/nifty500_membership_20261231.parquet
 python scripts/constituents.py --html work/overlap.html
 python -m unittest discover -s scripts -p test_constituents.py
 ```
 
-Open `work/overlap.html` to compare month-end counts offline. The CSV query reads 1,837 membership intervals. It returns complete intervals, including later exit dates and reasons when available. Keep these future fields out of historical signals. The web app’s single-date CSV omits future departures.
+If you already have the original 30 KB `nifty500_membership.parquet` or the verified December export, skip the installer and add `--input /path/to/file.parquet` to each query. To reuse a downloaded August archive, run the installer with `--archive /path/to/file.tar.zst`.
+
+- The **CSV** contains the day's symbols, ISINs and current interval start dates. The year-end export has 500 rows.
+- The **Parquet** includes all historical intervals and future exit information. Choose a fresh output path. The exporter checks the file against the reviewed checksum before saving. Use the pinned PyArrow version above to reproduce it. Earlier ISINs can be incomplete and ticker changes can start a fresh interval for the same business.
+- The **HTML** compares month-end counts and overlap offline. Overlap measures shared symbols as a fraction of the earlier list. The endpoints alone can hide an exit and re-entry.
+
+The [dated event ledger](dataset/nifty500_2026.json) and [verification notes](dataset/NIFTY500_2026.md) document the source notices, corrections to the August base and checks against NSE bhavcopies. The extension covers membership only. The wider price panel ends on 7 August 2026.
+
+## Optional local comparison tool
+
+After exporting the Parquet file, run these commands using Node.js 20 or newer.
+
+```sh
+cd explorer
+npm ci
+npm test
+npm run build -- --input ../work/nifty500_membership_20261231.parquet
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local comparison](http://127.0.0.1:8080/), choose 30 and 31 December 2026, then select the Parquet file to see the individual symbols. The browser checks the file locally. You should see 499 shared symbols, one addition and one departure. Return to the repository root before running the pipeline commands.
+
+Use data you are authorised to access. Keep raw files outside public web directories and review the [known limitations](KNOWN_LIMITATIONS.md).
 
 ## Dataset and pipeline
 

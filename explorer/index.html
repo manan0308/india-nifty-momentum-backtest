@@ -8,14 +8,14 @@
 </head>
 <body>
 <main>
-<p class="coverage">30 Apr 2013 – 7 Aug 2026</p>
+<p class="coverage">30 Apr 2013 – 31 Dec 2026</p>
 <h1>Nifty 500 membership history</h1>
 <p class="intro">Look up the index on any calendar date and see which symbols changed between two dates.</p>
 <noscript>Enable JavaScript to calculate membership changes.</noscript>
 <section class="picker" tabindex="-1" aria-label="Date comparison">
 <div class="controls">
 <label>Earlier date<input type="date" id="from" value="2016-12-31" required></label>
-<label>As of<input type="date" id="to" value="2026-08-07" required></label>
+<label>As of<input type="date" id="to" value="2026-12-31" required></label>
 <div class="shortcuts"><button data-years="1">1 year</button><button data-years="5">5 years</button><button id="all">Full history</button></div>
 </div>
 <p id="invalid" role="alert" hidden></p>
@@ -30,11 +30,11 @@
 <section id="symbols">
 <div class="heading"><h2>Constituents</h2><button id="clear" hidden>Clear file</button></div>
 <div id="import">
-<p>Load the release file to search by symbol or ISIN, inspect additions and departures, and download the exact lists. The file stays in your browser.</p>
+<p>Load the original August membership file or verified December export to search by symbol or ISIN, inspect additions and departures, and download the exact lists. The file stays in your browser.</p>
 <div class="actions"><button class="primary" id="choose">Choose file</button><input hidden type="file" accept=".parquet,.zst" id="file"><button id="cancel" hidden>Cancel</button><a href="https://github.com/manan0308/india-nifty-momentum-backtest/releases/tag/data-20260812" target="_blank" rel="noopener">Get the GitHub release ↗</a></div>
 <p id="message" role="status"></p>
 <details><summary>Which file do I need?</summary>
-<p>Download the 642 MB <code>.tar.zst</code> asset from the August 2026 release. Select the whole archive above, or extract it and choose the 30 KB <code>nifty500_membership.parquet</code> inside <code>data/db/generations/</code>. The browser checks the membership file against the release manifest. Use data you have permission to access.</p>
+<p>Download the 642 MB <code>.tar.zst</code> asset from the August 2026 release. Select the whole archive above, or extract it and choose the 30 KB <code>nifty500_membership.parquet</code> inside <code>data/db/generations/</code>. The browser verifies the file and applies dated NSE changes to the August version. Use data you have permission to access.</p>
 <p>To extract in a terminal, run this command from your download directory. It requires tar with Zstandard support.</p><code class="cmd">tar -xf india-nifty-momentum-dataset-20260812T115652.406683Z-cc4c723088b1.tar.zst</code>
 </details></div>
 <div id="list" hidden>
@@ -61,8 +61,8 @@
 <aside>
 <h2>Using point-in-time data</h2>
 <p>For a historical screen, start with the members on the date you could have acted. Selecting stocks using a later list introduces <b>look-ahead bias</b>. It also leaves out former constituents, a form of <b>survivorship bias</b>. Use only information available then, including published financials and tradable prices.</p>
-<p>The frozen research dataset includes entry dates and excludes exit dates. Calendar dates can fall on non-trading days. Comparisons match tickers at the endpoints. A rename can look like a replacement, and a temporary exit between dates may be invisible. Temporary securities and corporate actions can push counts above 500. Missing ISINs are left blank in CSVs.</p>
-<p>This reconstruction ends on 7 August 2026. It cannot establish when every change was announced or whether every security could be traded. Counts do not measure returns.</p>
+<p>The reconstructed membership includes entry dates and excludes exit dates. Calendar dates can fall on non-trading days. Comparisons match tickers at the endpoints. A rename can look like a replacement, and a temporary exit between dates may be invisible. Temporary securities and corporate actions can push counts above 500. Missing ISINs are left blank in CSVs.</p>
+<p>This reconstruction ends on 31 December 2026. It cannot establish when every change was announced or whether every security could be traded. Counts do not measure returns.</p>
 </aside>
 <footer><a href="https://github.com/manan0308/india-nifty-momentum-backtest">Source and methodology ↗</a><a href="https://github.com/manan0308/india-nifty-momentum-backtest/blob/main/KNOWN_LIMITATIONS.md">Data limitations ↗</a><a href="./licenses.txt">Libraries</a></footer>
 </main></body></html>

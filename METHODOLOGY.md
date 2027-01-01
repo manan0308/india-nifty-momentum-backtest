@@ -6,6 +6,13 @@ Build one deterministic daily-data layer on which different strategies can be
 tested without changing the historical universe, adjustment source, identity
 rules or trading calendar from one run to another.
 
+## Membership after the August release
+
+The [2026 membership notes](dataset/NIFTY500_2026.md) describe the corrected
+April to July events and the extension through 31 December. The query tool
+verifies the base, replays the dated changes and checks the resulting history
+and year-end identities. This leaves the price and sector inputs below unchanged.
+
 ## Construction flow
 
 ```text

@@ -1,0 +1,322 @@
+{
+  "base_sha256": "b0492454ce583b8f8886141cd558a39de56c741e90ca950ab63417f3d0b45c89",
+  "end": "2026-12-31",
+  "rows": 1879,
+  "membership_sha256": "70f5b069249ef08985e421f3c4ab00658eaaad4c567322adc375462be8566bdd",
+  "intervals_sha256": "569a8cd00a3e82c52f730d8f2d974fb43b36e6ae0595c903759c9b7a575b1e12",
+  "checked_on": "2027-01-02",
+  "events": [
+    {
+      "effective": "2026-04-30",
+      "reason": "demerger_placeholder",
+      "source": "ind_prs23042026",
+      "remove": {},
+      "add": {
+        "DUMMYVEDL1": null,
+        "DUMMYVEDL2": null,
+        "DUMMYVEDL3": null,
+        "DUMMYVEDL4": null
+      },
+      "count": 504
+    },
+    {
+      "effective": "2026-06-15",
+      "reason": "demerger_listing_handoff",
+      "source": "bhav-20260615",
+      "remove": {
+        "DUMMYVEDL1": null,
+        "DUMMYVEDL2": null,
+        "DUMMYVEDL3": null,
+        "DUMMYVEDL4": null
+      },
+      "add": {
+        "VAML": "INE1CDF01017",
+        "VEDPOWER": "INE694L01019",
+        "VOGL": "INE704J01044",
+        "VISL": "INE1CLE01013"
+      },
+      "count": 504
+    },
+    {
+      "effective": "2026-06-19",
+      "reason": "demerger_or_spin_off",
+      "source": "ind_prs17062026",
+      "remove": {
+        "VEDPOWER": "INE694L01019",
+        "VISL": "INE1CLE01013"
+      },
+      "add": {},
+      "count": 502
+    },
+    {
+      "effective": "2026-06-23",
+      "reason": "demerger_or_spin_off",
+      "source": "ind_prs19062026",
+      "remove": {
+        "VAML": "INE1CDF01017"
+      },
+      "add": {},
+      "count": 501
+    },
+    {
+      "effective": "2026-06-24",
+      "reason": "demerger_or_spin_off",
+      "source": "ind_prs22062026",
+      "remove": {
+        "VOGL": "INE704J01044"
+      },
+      "add": {},
+      "count": 500
+    },
+    {
+      "effective": "2026-07-17",
+      "reason": "ad_hoc_amalgamation_replacement",
+      "source": "ind_prs13072026_1",
+      "remove": {
+        "JBCHEPHARM": "INE572A01036"
+      },
+      "add": {
+        "PFOCUS": "INE367G01038"
+      },
+      "count": 500
+    },
+    {
+      "effective": "2026-09-07",
+      "reason": "demerger_placeholder",
+      "source": "ind_prs03092026",
+      "remove": {},
+      "add": {
+        "DUMMYHEG": null
+      },
+      "count": 501
+    },
+    {
+      "effective": "2026-09-22",
+      "reason": "symbol_change",
+      "source": "symbolchange",
+      "remove": {
+        "HEG": "INE545A01024"
+      },
+      "add": {
+        "HEGAM": "INE545A01024"
+      },
+      "count": 501
+    },
+    {
+      "effective": "2026-09-30",
+      "reason": "semi_annual_review",
+      "source": "ind_prs10082026",
+      "remove": {
+        "3MINDIA": "INE470A01017",
+        "ABFRL": "INE647O01011",
+        "ABLBL": "INE14LE01019",
+        "BAYERCROP": "INE462A01022",
+        "BIKAJI": "INE00E101023",
+        "BLUEDART": "INE233B01017",
+        "BLUEJET": "INE0KBH01020",
+        "BBTC": "INE050A01025",
+        "MAPMYINDIA": "INE0BV301023",
+        "CHALET": "INE427F01016",
+        "DCMSHRIRAM": "INE499A01024",
+        "ERIS": "INE406M01024",
+        "GODIGIT": "INE03JT01014",
+        "INDGN": "INE065X01017",
+        "JSWDULUX": "INE133A01011",
+        "JUBLPHARMA": "INE700A01033",
+        "LATENTVIEW": "INE0I7C01011",
+        "THELEELA": "INE0AQ201015",
+        "NEWGEN": "INE619B01017",
+        "NIVABUPA": "INE995S01015",
+        "PFIZER": "INE182A01018",
+        "SAPPHIRE": "INE806T01020",
+        "SAREGAMA": "INE979A01025",
+        "SBFC": "INE423Y01016",
+        "SONATSOFTW": "INE269A01021",
+        "SPLPETRO": "INE663A01033",
+        "TRAVELFOOD": "INE103V01028"
+      },
+      "add": {
+        "AETHER": "INE0BWX01014",
+        "AVANTIFEED": "INE871C01038",
+        "AZAD": "INE02IJ01035",
+        "BAGMANE": "INE2OVN25015",
+        "BHARATCOAL": "INE05XR01022",
+        "BBOX": "INE676A01027",
+        "BIRET": "INE0FDU25010",
+        "CMPDI": "INE05HV01027",
+        "CLEANMAX": "INE647U01026",
+        "CUPID": "INE509F01029",
+        "EMBASSY": "INE041025011",
+        "FRACTAL": "INE212S01015",
+        "INOXINDIA": "INE616N01034",
+        "KIRLOSBROS": "INE732A01036",
+        "KSB": "INE999A01023",
+        "MTARTECH": "INE864I01014",
+        "PRIVISCL": "INE959A01019",
+        "RUBICON": "INE506V01022",
+        "SANSERA": "INE953O01021",
+        "SHRIPISTON": "INE526E01018",
+        "STLTECH": "INE089C01029",
+        "TDPOWERSYS": "INE419M01035",
+        "THANGAMAYL": "INE085J01014",
+        "VAML": "INE1CDF01017",
+        "VISL": "INE1CLE01013",
+        "VOGL": "INE704J01044",
+        "VEDPOWER": "INE694L01019"
+      },
+      "count": 501
+    },
+    {
+      "effective": "2026-10-23",
+      "reason": "symbol_change",
+      "source": "symbolchange",
+      "remove": {
+        "ICICIPRULI": "INE726G01019"
+      },
+      "add": {
+        "ICICILIFE": "INE726G01019"
+      },
+      "count": 501
+    },
+    {
+      "effective": "2026-11-27",
+      "reason": "demerger_listing_handoff",
+      "source": "bhav-20261127",
+      "remove": {
+        "DUMMYHEG": null
+      },
+      "add": {
+        "HEGRAPHITE": "INE0Y9J01020"
+      },
+      "count": 501
+    },
+    {
+      "effective": "2026-12-07",
+      "reason": "demerger_or_spin_off",
+      "source": "ind_prs03122026",
+      "remove": {
+        "HEGRAPHITE": "INE0Y9J01020"
+      },
+      "add": {},
+      "count": 500
+    },
+    {
+      "effective": "2026-12-23",
+      "reason": "isin_change",
+      "source": "bhav-20261223",
+      "remove": {
+        "BOSCHLTD": "INE323A01026"
+      },
+      "add": {
+        "BOSCHLTD": "INE323A01034"
+      },
+      "count": 500
+    },
+    {
+      "effective": "2026-12-31",
+      "reason": "demerger_eligibility_review",
+      "source": "ind_prs11122026",
+      "remove": {
+        "HEGAM": "INE545A01024"
+      },
+      "add": {
+        "DHOOTTRANS": "INE01NH01023"
+      },
+      "count": 500
+    }
+  ],
+  "sources": {
+    "ind_prs23042026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs23042026.pdf",
+      "sha256": "434aa85ef5ed3ff3f59826e2ed029de39f298173a1cdaa737b4989491d045c03"
+    },
+    "bhav-20260615": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260615_F_0000.csv.zip",
+      "sha256": "19be8fb43a2c5d67e5ebb00e136141e1fadded8312394186e9d6096e370572ba"
+    },
+    "ind_prs17062026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs17062026.pdf",
+      "sha256": "185014a4ecdf0a01416517a9339c0b32d946f1e56d35002c64121833edf0eca5"
+    },
+    "ind_prs19062026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs19062026.pdf",
+      "sha256": "e27f1d4502fc367c78a113cf55224742e767327e6d7c2f8c90d899213dd7a874"
+    },
+    "ind_prs22062026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs22062026.pdf",
+      "sha256": "758d548d5ee3ffd0a90229561aa9c150a889f6d8d257129ed306fe1d1eb3c7fb"
+    },
+    "ind_prs13072026_1": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs13072026_1.pdf",
+      "sha256": "9787f269558fe9c112011671615700ae9effaec482aad18bfafeeb477104286e"
+    },
+    "bhav-20260717": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260717_F_0000.csv.zip",
+      "sha256": "3e11c183125fb8710316f4de32e9a0e758796ddd6c5ff9567f95b663c114ebe9"
+    },
+    "ind_prs03092026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03092026.pdf",
+      "sha256": "5086c32763739c50f450a6bbbf0c7fa648ea8ac918b4bb3748e96471c77a211a"
+    },
+    "symbolchange": {
+      "url": "https://nsearchives.nseindia.com/content/equities/symbolchange.csv",
+      "sha256": "6dc91dc55a19bd9ea429e4c153d841e7f2428344ba92ded18ea075bf2fc10860"
+    },
+    "bhav-20260922": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260922_F_0000.csv.zip",
+      "sha256": "36105442d0cb11488ad35c869a0a93a8c3c839e0f966bc8a0214d40b85fc5073"
+    },
+    "ind_prs10082026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs10082026.pdf",
+      "sha256": "56a3d162e4aabd8767686010afb01eb8dd21dc089d5cf8995a8a34091eef9bff"
+    },
+    "bhav-20260930": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20260930_F_0000.csv.zip",
+      "sha256": "0ece4833d287f504885258a40edc21fd6368632849b87add88d288f1ef0d4a59"
+    },
+    "bhav-20261023": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261023_F_0000.csv.zip",
+      "sha256": "009b57f15cb36e14fa956b2e585b69b23f279eb8532c2c63c0adf0aa2ed77689"
+    },
+    "bhav-20261127": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261127_F_0000.csv.zip",
+      "sha256": "bcccf336c474fc1ba098a210dc13eba11a2d20f2b5cbc99ec1720ca4dddf7124"
+    },
+    "ind_prs03122026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs03122026.pdf",
+      "sha256": "a27e7bd65117500ab2f0fd7fc6487a5711c09b5a880a61e64208065b6e6298ad"
+    },
+    "bhav-20261223": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261223_F_0000.csv.zip",
+      "sha256": "87143fed8d1f0cfdc44fe97ddb7cc4d231dd5696ee14af0c7dbf75589e0a197f"
+    },
+    "ind_prs11122026": {
+      "url": "https://www.niftyindices.com/Press_Release/ind_prs11122026.pdf",
+      "sha256": "f141d7ebf8c253c9d20029e583b0ab22928ffbc482166abe6409d6747480e222"
+    },
+    "bhav-20261231": {
+      "url": "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_20261231_F_0000.csv.zip",
+      "sha256": "e6aceb9b96b06898ed14283e6e714383c8afdef76abef76d6ccbc6e78bd66a25"
+    },
+    "list": {
+      "url": "https://www.niftyindices.com/IndexConstituent/ind_nifty500list.csv",
+      "sha256": "853b5bdbe59ebb33d5813ba20bb4dd26ed1b8c38d90423b826cc6e4f79859cd4"
+    },
+    "factsheet": {
+      "url": "https://www.niftyindices.com/Factsheet/ind_nifty_500.pdf",
+      "sha256": "73ac558fab53bccbe8bb27a6ab454c5e340c6b97153812145ca0e0961edce017"
+    }
+  },
+  "session_audit": {
+    "start": "2026-04-29",
+    "sessions": 169,
+    "checks": 84527,
+    "sessions_sha256": "2a4a449fd412f557b66969598ab2124ac09f23948a4b29a6d5594edd1d485dbb"
+  },
+  "parquet": {
+    "path": "nifty500_membership_20261231.parquet",
+    "pyarrow": "27.0.0",
+    "size_bytes": 23084,
+    "sha256": "c3bbeed9da18f76122763ad339ce32600ed3717d8a7d4ad4b407a01b0c4b1164"
+  }
+}

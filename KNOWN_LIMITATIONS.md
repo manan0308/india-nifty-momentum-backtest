@@ -7,9 +7,12 @@
   total-return results.
 - **Frozen endpoint:** the published generation ends on 2026-08-07 and is not a
   live feed.
-- **Official membership:** exact official Nifty 500 membership begins
-  2013-04-30. Top 500/750/1,000 are separately constructed causal liquidity
-  universes.
+- **Membership history** covers 2013-04-30 to 2026-12-31 only when using the
+  [2026 update](dataset/NIFTY500_2026.md). The base alone misses some temporary
+  lines and a July replacement. Earlier ISINs can be missing or reflect later
+  changes. Exchange identifier checks start on 2026-04-29. Membership alone
+  cannot establish tradability or historical disclosure times. The Top 500,
+  750 and 1,000 liquidity universes use separate selection rules.
 - **Sector history:** exact official sector history is bounded to 2013-04-30
   through 2022-04-29. Fallback sector rows are explicitly non-causal.
 - **Corporate actions:** reviewed repairs are canonical, but candidate events

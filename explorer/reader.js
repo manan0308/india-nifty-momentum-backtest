@@ -1,3 +1,4 @@
+import {extend} from './model.js'
 import {parquetReadObjects} from 'hyparquet'
 import {Decompress, decompress} from 'fzstd'
 
@@ -47,14 +48,15 @@ async function extract(file) {
 
 self.onmessage = async ({data:file}) => {
   try {
-    if (file.size > 650000000 || (file.size !== MEMBER.size_bytes && !file.name.toLowerCase().endsWith('.tar.zst')))
-      throw Error('Choose the original Parquet or the August 2026 .tar.zst archive.')
-    const buffer = file.size === MEMBER.size_bytes ? await file.arrayBuffer() : await extract(file)
+    if (file.size > 650000000 || (file.size !== MEMBER.size_bytes && file.size !== LEDGER.parquet.size_bytes && !file.name.toLowerCase().endsWith('.tar.zst')))
+      throw Error('Choose a verified membership Parquet or the August 2026 .tar.zst archive.')
+    const buffer = [MEMBER.size_bytes,LEDGER.parquet.size_bytes].includes(file.size) ? await file.arrayBuffer() : await extract(file)
     const hash = await crypto.subtle.digest('SHA-256', buffer)
     const hex = [...new Uint8Array(hash)].map(x => x.toString(16).padStart(2,'0')).join('')
-    if (hex !== MEMBER.sha256) throw Error('File did not match the August 2026 release.')
-    const rows = await parquetReadObjects({file:buffer, compressors:{ZSTD:decompress}})
-    if (rows.length !== MEMBER.rows) throw Error('Unexpected number of membership records.')
+    if (hex !== MEMBER.sha256 && hex !== LEDGER.parquet.sha256) throw Error('Unrecognised membership file.')
+    const raw = await parquetReadObjects({file:buffer, compressors:{ZSTD:bytes=>decompress(bytes)}})
+    const rows = hex === MEMBER.sha256 ? extend(raw, LEDGER) : raw
+    if (rows.length !== LEDGER.rows) throw Error('Unexpected number of membership records.')
     postMessage({rows})
   } catch (err) {
     postMessage({error:err.message + ' Try the extracted nifty500_membership.parquet file.'})

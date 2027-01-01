@@ -1,5 +1,13 @@
 # Dataset card
 
+## Membership update
+
+The [2026 reconstruction](dataset/NIFTY500_2026.md) covers 30 April 2013
+through 31 December 2026 with 1,879 dated intervals. The query tool applies
+14 effective changes to the frozen membership file. The dated intervals and
+the final 500 symbol and ISIN pairs have separate checksums. The price,
+sector and calendar files retain the original release dates.
+
 ## Frozen generation
 
 | Field | Value |
@@ -23,7 +31,7 @@
 - `all_market_ca_risk_events.csv`: reviewed and candidate corporate-action risk.
 - `equity_sessions.parquet`: generation-bound trading calendar.
 - `indices.parquet`: normalized index and defensive-asset histories.
-- `nifty500_membership.parquet`: official membership compatibility history.
+- `nifty500_membership.parquet`: base membership history before the 2026 corrections.
 - `nifty500_sector_intervals.parquet`: exact official sector intervals.
 - `sector_classification_intervals.parquet`: combined sector layer with causal
   quality flags.

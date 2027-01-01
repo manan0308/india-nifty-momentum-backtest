@@ -40,7 +40,7 @@ function refresh() {
   $('summary').hidden = $('results').hidden = invalid
   $('invalid').hidden = !invalid
   if (invalid) {
-    $('invalid').textContent = a && b && a>b ? 'Choose an earlier date on or before the as-of date.' : 'Select dates from 30 April 2013 through 7 August 2026.'
+    $('invalid').textContent = a && b && a>b ? 'Choose an earlier date on or before the as-of date.' : 'Select dates from 30 April 2013 through 31 December 2026.'
     return
   }
   const c = compare(stats,a,b)

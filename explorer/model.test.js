@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {summarize,compare,changes,members} from './model.js'
+import {summarize,compare,changes,members,extend} from './model.js'
 
 const start='2025-01-01',end='2025-12-31'
 const rows=[
@@ -31,4 +31,16 @@ test('no extrapolation and no reversed range',()=>{
   assert.throws(()=>compare(data,'2024-12-31',end),RangeError)
   assert.throws(()=>compare(data,start,'2026-01-01'),RangeError)
   assert.throws(()=>compare(data,end,start),RangeError)
+})
+
+test('effective-date ledger closes a specific ISIN and leaves the source unchanged', () => {
+  const original = [{symbol:'A', isin:'X', entry_date:start, exit_date:null}]
+  const ledger = {end, rows:2, events:[{effective:'2025-09-30', reason:'review',
+    remove:{A:'X'}, add:{B:'Y'}, count:1}]}
+  const result = extend(original,ledger)
+  assert.deepEqual([...members(result,'2025-09-29').keys()], ['A'])
+  assert.deepEqual([...members(result,'2025-09-30').keys()], ['B'])
+  assert.equal(original[0].exit_date,null)
+  assert.throws(()=>extend(result,ledger))
+  assert.throws(()=>extend([{...original[0],isin:'Z'}],ledger))
 })
